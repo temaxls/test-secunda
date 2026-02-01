@@ -1,12 +1,16 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Security
+from fastapi.security import APIKeyHeader
 
 from app.interfaces.api import buildings_router, organizations_router, activities_router
 from app.core import APIKeyMiddleware
+
+api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
 
 app = FastAPI(
     title="Тестовое Secunda",
     version="1.0.0",
     swagger_ui_parameters={"persistAuthorization": True},
+    dependencies=[Security(api_key_header)],
 )
 
 app.add_middleware(APIKeyMiddleware)
